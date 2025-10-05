@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>izo technology</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tahoma', sans-serif; }
+    body { background: #0a0a0a; color: #fff; overflow-x: hidden; line-height: 1.6; }
+
+    header {
+      background: rgba(0,0,0,0.95);
+      padding: 15px 40px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 1000; box-shadow: 0 3px 15px rgba(0,0,0,0.6);
+    }
+    .logo-left, .logo-right { width: 60px; height: 60px; object-fit: contain; border-radius: 50%; box-shadow: 0 0 10px rgba(0,255,255,0.4); }
+    .left-group { display: flex; align-items: center; gap: 12px; margin-left: 0; margin-right: auto; }
+    .left-group h1 {
+      font-size: 30px; font-weight: bold;
+      background: linear-gradient(90deg, #0ff, #00a3a3, #0ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 1px; text-shadow: 0 0 10px rgba(0,255,255,0.6);
+    }
+    nav { display: flex; gap: 40px; }
+    nav a { color: #ddd; text-decoration: none; font-size: 18px; transition: 0.3s; padding: 6px 12px; border-radius: 6px; }
+    nav a:hover { background: #0ff; color: #000; box-shadow: 0 0 10px rgba(0,255,255,0.7); }
+    .container { width: 85%; max-width: 1100px; margin: auto; }
+    section { padding: 70px 20px; }
+
+    /* Video Section */
+    .video-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #001f33, #000);
+    }
+    .video-section video {
+      width: 100%;
+      max-width: 600px;
+      border: 3px solid #0ff;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0,255,255,0.4);
+      background: #111;
+      height: 350px;
+    }
+
+    /* Raed Section */
+    .raed-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #001f33, #000);
+    }
+    .raed-section img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 4px solid #0ff;
+      object-fit: cover;
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .raed-section img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0,255,255,0.7);
+    }
+    .raed-section p {
+      margin-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #0ff;
+    }
+    .raed-section p.role {
+      font-size:16px;
+      font-weight: normal;
+      color: #0ff;
+    }
+
+    /* باقي التنسيقات زي ما هي */
+    .about { background: linear-gradient(135deg, #001f33, #000); text-align: center; }
+    .about h2 { font-size: 32px; margin-bottom: 25px; color: #0ff; }
+    .about p { font-size: 18px; color: #ddd; background: rgba(0,0,0,0.5); padding: 25px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.5); }
+
+    .social-links { margin-top: 20px; text-align: center; }
+    .social-links a { display: inline-block; font-size: 32px; color: #1877f2; transition: 0.3s; }
+    .social-links a:hover { color: #0d65d9; transform: scale(1.2); }
+
+    .leaders { background: linear-gradient(135deg, #001f33, #000); padding: 70px 20px; text-align: center; }
+    .leaders h2 { font-size: 32px; margin-bottom: 40px; color: #0ff; }
+    .leaders-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .leader-box { background: #1a1a1a; gap: 50px; padding: 20px; border-radius: 12px; box-shadow: 0 0 15px rgba(0,255,255,0.4); transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; text-align:center; }
+    .leader-box:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(0,255,255,0.6); }
+    .leader-box img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid #0ff; margin-bottom: 15px; }
+    .leader-box p { font-size: 20px; color: #0ff; font-weight: bold; margin:5px 0; }
+    .leader-box p.role { font-size:16px; font-weight: normal; color: #0ff; }
+
+    .gallery { background: linear-gradient(135deg, #001f33, #000); }
+    .gallery h2 { text-align:center; margin-bottom:30px; font-size:30px; color:#0ff; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .event-box { text-align:center; cursor:pointer; }
+    .event-box img { width:100%; height:220px; object-fit:cover; border-radius:10px; box-shadow:0 0 15px rgba(0,255,255,0.4); transition: transform 0.3s, box-shadow 0.3s; }
+    .event-box img:hover { transform: scale(1.05); box-shadow:0 0 25px rgba(0,255,255,0.6); }
+    .event-box .event-name { color:#0ff; font-size:16px; margin-top:8px; font-weight:bold; }
+
+    .register { background: linear-gradient(135deg, #001f33, #000); padding:40px; border-radius:12px; box-shadow:0 0 15px rgba(0,255,255,0.4); }
+    .register h2 { text-align:center; margin-bottom:20px; color:#0ff; }
+    .register label { display:block; margin:10px 0 5px; }
+    .register input, .register textarea, .register select { width:100%; padding:12px; border:none; border-radius:6px; margin-bottom:15px; background:#222; color:#fff; outline:none; transition:0.3s; }
+    .register input:focus, .register textarea:focus, .register select:focus { box-shadow:0 0 10px #0ff; }
+    .register button { width:100%; padding:14px; background:#0ff; color:#000; font-weight:bold; border:none; border-radius:6px; cursor:pointer; transition:0.3s; }
+    .register button:hover { background:#00a3a3; }
+
+    #lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); justify-content:center; align-items:center; flex-direction:column; z-index:2000; text-align:center; }
+    #lightbox img { max-width:50%; max-height:50%; border:4px solid #0ff; border-radius:12px; margin-bottom:20px; }
+    #lightbox p { color:#0ff; font-size:20px; margin:5px; }
+
+    @media (max-width: 768px) {
+      .raed-section img { width: 220px; height: 220px; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="images/hiet.jpg" alt="لوجو يمين" class="logo-right">
+    <nav>
+      <a href="#about">About us </a>
+      <a href="#leaders">Our Leaders</a>
+      <a href="#gallery">Events</a>
+      <a href="#register">register</a>
+    </nav>
+    <div class="left-group">
+      <img src="images/izo.jpg" alt="لوجو شمال" class="logo-left">
+      <h1>Izo Technology</h1>
+    </div>
+  </header>
+
+  
+  <!-- Raed Section -->
+  <section class="raed-section">
+    <img src="images/dr.jpg" alt="رائد الأسرة" class="leader-img">
+    <p>رائد الأسرة</p>
+    <p class="role">Dr. Ibrahim Zewail</p>
+  </section>
+
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2>About us</h2>
+      <p>Izo Technology Family
+تحت قيادة د. إبراهيم زويل، بنسعى في أسرة Izo Technology نكون مجتمع طلابي مميز يجمع بين التعلم، الابتكار، والشغل الجماعي. هدفنا نطوّر مهارات الطلبة في مجالات تكنولوجية متنوعة زي Web Development, CCNA, Cybersecurity, DevOps, PCB Design, Embedded Systems وغيرها، عشان نجهزهم لسوق العمل ونخليهم دايمًا مواكبين للتطور السريع في عالم التكنولوجيا.
+
+ومش واقفين عند الجانب الأكاديمي بس، إحنا كمان بنهتم بتوفير تجربة متكاملة للطلاب من خلال مسابقات تقنية، ورش عمل، ندوات، ورحلات ترفيهية، وكمان أنشطة طلابية متنوعة تخلي الطلبة يتعلموا ويستمتعوا في نفس الوقت.
+
+إحنا في Izo Technology مؤمنين إن كل طالب عنده فرصة إنه يحقق حلمه، ومن خلال مجهودنا المشترك، بنبني جيل قادر يصنع تأثير حقيقي في مجال التكنولوجيا، ويكون دايمًا جاهز لمستقبل مليان فرص وإنجازات</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/share/19ZetFQpsL/" target="_blank">
+          <i class="fab fa-facebook"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaders -->
+  <section class="leaders" id="leaders">
+    <div class="container">
+      <h2>Our Leaders</h2>
+      <div class="leaders-row">
+        <div class="leader-box" data-name="Mohamed Elkhatib" data-role="Head">
+          <img src="images/الخطيب.jpg" alt="القائد 1" class="leader-img">
+          <p>Mohamed Elkhatib</p>
+          <p class="role">Head</p>
+        </div>
+        <div class="leader-box" data-name="Hamed Essa" data-role="Leader Of The Social Department">
+          <img src="images/حامد.jpg" alt="القائد 2" class="leader-img">
+          <p>Hamed Essa</p>
+          <p class="role">Leader Of The Social Department</p>
+        </div>
+      </div>
+      <div class="leaders-row" style="margin-top:30px;">
+        <div class="leader-box" data-name="Mohamed Abosen" data-role="Leader of Activities Department">
+          <img src="images/me.jpg" alt="القائد 3" class="leader-img">
+          <p>Mohamed Abosen</p>
+          <p class="role">Leader of Activities Department</p>
+        </div>
+        <div class="leader-box" data-name="Basmala Taha" data-role="HR">
+          <img src="images/بسمله.jpg" alt="القائد 5" class="leader-img">
+          <p>Basmala Taha</p>
+          <p class="role">HR</p>
+        </div>
+        <div class="leader-box" data-name="Mostafa Abdelmonem" data-role="Leader Of The Scientific Department">
+          <img src="images/مصطفي.jpg" alt="القائد 4" class="leader-img">
+          <p>Mostafa Abdelmonem</p>
+          <p class="role">Leader Of The Scientific Department</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Gallery --> <section class="gallery" id="gallery"> 
+  <div class="container">
+     <h2>Events</h2>
+      <div class="gallery-grid"> 
+        <div class="event-box" data-name="الملتقي الطلابي لعام 2024"> 
+          <img src="images/1.jpg" alt="فعالية 1" class="leader-img"> 
+          <p class="event-name">الملتقي الطلابي لعام 2024</p>
+         </div> 
+         <div class="event-box" data-name="ندوه تعليميه مهندس وليد الصافوري"> 
+          <img src="images/2.jpg" alt="فعالية 2" class="leader-img"> 
+          <p class="event-name">ندوه تعليميه مهندس وليد الصافوري</p>
+         </div> 
+         <div class="event-box" data-name="زياره هيئه الطاقه الجديده والمتجدده"> 
+          <img src="images/3.jpg" alt="فعالية 3" class="leader-img"> 
+          <p class="event-name">زياره هيئه الطاقه الجديده والمتجدده</p>
+         </div> <div class="event-box" data-name="اتحاد طلاب 2024">
+           <img src="images/4.jpg" alt="فعالية 4" class="leader-img">
+            <p class="event-name">اتحاد طلاب 2024</p> 
+          </div> 
+          <div class="event-box" data-name="web session "> 
+            <img src="images/5.jpg" alt="فعالية 4" class="leader-img"> 
+            <p class="event-name"> web session</p> 
+          </div>
+           <div class="event-box" data-name=" pcb design ">
+             <img src="images/6.jpg" alt="فعالية 4" class="leader-img">
+              <p class="event-name">pcb design </p>
+             </div> 
+             <div class="event-box" data-name="embeded system"> 
+              <img src="images/7.jpg" alt="فعالية 4" class="leader-img"> 
+              <p class="event-name"> embeded system </p>
+             </div> 
+             <div class="event-box" data-name=" مؤتمر العاصمه الاداريه الجديده">
+               <img src="images/8.jpg" alt="فعالية 4" class="leader-img"> 
+               <p class="event-name"> مؤتمر العاصمه الاداريه الجديده </p>
+               </div>
+
+              </div>
+             </div>
+             </section>
+             
+
+  <!-- Video Section -->
+  <!-- <section class="video-section">
+    <video controls>
+      <source src="images/WhatsApp Video 2025-09-25 at 14.22.53_cdea3573.mp3" type="video/mp4">
+      متصفحك لا يدعم الفيديو
+    </video>
+  </section> -->
+
+  <!-- Registration -->
+  <section id="register">
+    <div class="container">
+      <div class="register">
+        <h2>register</h2>
+        <form id="hiddenForm">
+          <label>الاسم الرباعي:</label>
+          <input type="text" id="name" required>
+          <label>رقم الهاتف:</label>
+          <input type="tel" id="phone" required>
+          <label>الفرقة الدراسية:</label>
+          <select id="year" required>
+            <option>اعدادي</option>
+            <option>أولي</option>
+            <option>ثانيه</option>
+            <option>ثالثه</option>
+            <option>رابعه</option>
+          </select>
+          <label>ليه حابب تنضم لأسرة izo technology؟</label>
+          <textarea rows="4" id="reason" required></textarea>
+          <button type="submit">تسجيل</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <img id="lightbox-img" src="">
+    <p id="lightbox-name"></p>
+    <p id="lightbox-role"></p>
+  </div>
+
+<script>
+  // Lightbox
+  const images = document.querySelectorAll('.leader-img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxName = document.getElementById('lightbox-name');
+  const lightboxRole = document.getElementById('lightbox-role');
+
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = img.src;
+      const parent = img.closest('.leader-box, .raed-section, .event-box');
+      lightboxName.textContent = parent?.dataset.name || '';
+      lightboxRole.textContent = parent?.dataset.role || parent?.dataset.name || '';
+    });
+  });
+
+  lightbox.addEventListener('click', () => { lightbox.style.display = 'none'; });
+
+  // WhatsApp Form Submission
+  document.getElementById('hiddenForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const year = document.getElementById('year').value;
+    const reason = document.getElementById('reason').value.trim();
+    if (!name || !phone || !year || !reason) return alert('من فضلك املأ كل الحقول.');
+    const message = `مرحباً، أرغب في الانضمام إلى أسرة Izo Technology.%0Aالاسم الرباعي: ${name}%0Aرقم الهاتف: ${phone}%0Aالفرقة الدراسية: ${year}%0Aسبب الانضمام: ${reason}`;
+    const numbers = ['201097548379', '201062789097'];
+    numbers.forEach((num, i) => {
+      setTimeout(() => {
+        const waLink = `https://wa.me/${num}?text=${message}`;
+        window.open(waLink, '_blank');
+      }, i * 500);
+    });
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
